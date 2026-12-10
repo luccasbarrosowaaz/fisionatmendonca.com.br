@@ -1,0 +1,57 @@
+@font-face{font-family:Mumford;src:url(/font/mum.woff) format("woff");font-display:swap}
+@font-face{font-family:RedHat;src:url(/font/red.woff) format("woff");font-weight:300 700;font-display:swap}
+:root{--ink:#073542;--cyan:#287c8f;--bege:#faa166;--wash:#f2f7f7;color:var(--ink);font:17px/1.55 RedHat,Arial,sans-serif;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body,figure,p,h1,h2{margin:0}
+img{display:block;max-width:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:.25em}
+.wrap{width:min(1180px,88%);margin-inline:auto}
+.bar,nav,footer{display:flex;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid #d6e4e6}
+.bar{min-height:92px}
+nav{gap:clamp(16px,3vw,44px);font-size:.9rem}
+nav a,.button,.line,footer a{text-decoration:none}
+nav a:hover,.line:hover,footer a:hover{text-decoration:underline}
+.pill,.button{display:inline-flex;align-items:center;gap:1.6em;border-radius:3em}
+.pill{border:1px solid var(--cyan);padding:.55em 1.15em}
+.hero,.spread,.answers{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:8%}
+.hero{padding-block:clamp(45px,6vw,94px)}
+.kicker{font-size:.75rem;text-transform:uppercase;letter-spacing:.16em;font-weight:650;color:var(--cyan);margin-bottom:1.4rem}
+h1,h2,.email{font-family:Mumford,Georgia,serif;font-weight:400}
+h1{font-size:clamp(4rem,7.8vw,7.6rem);letter-spacing:-.062em;line-height:.94}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{max-width:420px;margin-block:1.55em 2em}
+.button{background:var(--ink);color:white;padding:.85em 1.35em;transition:background .2s}
+.button:hover{background:var(--cyan)}
+.portrait{position:relative;isolation:isolate;margin-right:5%}
+.hero-photo{width:100%;height:auto;max-height:615px;object-position:50% 40%;border-radius:48% 48% 8px 8px}
+.petals{position:absolute;width:24%;right:-8%;bottom:-3%}
+.bio{background:var(--wash)}
+.spread,.answers{padding-block:clamp(64px,8vw,118px)}
+.spread figure{max-width:390px;margin:auto}
+.spread figure img{height:auto;border-radius:4px 80px 4px 4px}
+figcaption{font-size:.76rem;margin-top:.6rem}
+h2{font-size:clamp(2.5rem,4.7vw,4.7rem);letter-spacing:-.05em;line-height:1.04;margin-bottom:.4em}
+.spread p:not(.kicker){margin-block:1em;max-width:43ch}
+.line{display:inline-block;border-bottom:1px solid var(--cyan);margin-top:1em}
+.answers{align-items:start;grid-template-columns: .85fr 1.15fr}
+.movement{width:140px;height:158px;object-fit:contain;margin-top:1.7rem}
+.questions{border-top:1px solid #adc6ca}
+details{border-bottom:1px solid #adc6ca;padding:1.25rem 0}
+summary{cursor:pointer;font-size:1.12rem;font-weight:550;display:flex;justify-content:space-between;align-items:center;gap:.8em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--cyan);font-size:1.45rem;font-weight:400}
+details[open] summary::after{content:'−'}
+details p{margin-top:.8em;max-width:48ch}
+.contact{text-align:center;background:var(--ink);color:white;padding-block:4.2rem}
+.contact .kicker{color:var(--bege);margin:1.2em 0}
+.contact img{margin:auto}
+.email{display:inline-block;color:white;font-size:clamp(1.1rem,3.4vw,2.5rem);margin-top:.6em;text-decoration-color:var(--bege);text-decoration-thickness:1px}
+footer{font-size:.8rem;min-height:80px;gap:1em}
+.skip{position:absolute;left:1em;top:-100px;background:white;padding:.7em;z-index:5}
+.skip:focus{top:.5em}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.intro,.portrait{animation:arrive .75s ease-out both}.portrait{animation-delay:.12s}@keyframes arrive{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}
+@media(max-width:720px){.bar{min-height:74px}.bar img{width:122px;height:auto}nav{gap:12px;font-size:.78rem}.pill{gap:.3rem;padding:.45em .7em}.wrap{width:89%}.hero,.spread,.answers{grid-template-columns:1fr;gap:32px}.hero{padding-block:42px}.kicker{letter-spacing:.1em}.portrait{width:88%;margin:auto}.hero-photo{max-height:470px}.spread figure{max-width:300px}.answers .movement{display:none}.lead{margin-block:1.2em 1.5em}.contact{padding-block:3rem}.answers,.spread{padding-block:56px}}
+@media(max-width:390px){.bar{flex-wrap:wrap;justify-content:center;gap:6px;padding-block:10px}.bar nav{width:100%;justify-content:space-around}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
