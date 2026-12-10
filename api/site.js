@@ -4,11 +4,11 @@ import { origin, apiKey, layout } from "../public/config.js";
 
 const template = await readFile(new URL("../templates/home.html", import.meta.url), "utf8");
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-const allowedTags = "a article header div img nav span main section p h1 h2 h3 em strong br figure figcaption details summary footer video source ul li".split(" ");
+const allowedTags = "a article form label input select option textarea button fieldset legend header div img nav span main section p h1 h2 h3 em strong br figure figcaption details summary footer video source ul li".split(" ");
 function render(data) {
   if (!data || data.layout !== layout) return template;
   const body = sanitize(data.body || "", {
-    allowedTags, allowedAttributes: {"*":["id","class","aria-label","aria-labelledby","aria-hidden","style"],a:["href"],img:["src","alt","width","height","loading","fetchpriority"],details:["open"],video:["src","controls","preload","poster","playsinline"],source:["src","type"]},
+    allowedTags, allowedAttributes: {"*":["id","class","aria-label","aria-labelledby","aria-hidden","style","role"],form:["novalidate"],label:["for"],input:["name","type","autocomplete","inputmode","placeholder","required","maxlength","value","checked"],select:["name","required"],option:["value","selected"],textarea:["name","rows","maxlength","placeholder","required"],button:["type"],a:["href"],img:["src","alt","width","height","loading","fetchpriority"],details:["open"],video:["src","controls","preload","poster","playsinline"],source:["src","type"]},
     allowedStyles:{"*":{color:[/^#[a-f0-9]{6}$/i,/^rgb\([0-9, ]+\)$/],"background-color":[/^#[a-f0-9]{6}$/i,/^rgb\([0-9, ]+\)$/],"font-size":[/^\d{1,3}px$/],padding:[/^\d{1,3}px$/]}},
     allowedSchemes:["https","mailto","tel"], allowProtocolRelative:false
   });
