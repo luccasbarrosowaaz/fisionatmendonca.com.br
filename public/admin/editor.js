@@ -1,4 +1,4 @@
-import {origin, apiKey} from "../config.js";
+import {origin, apiKey, layout} from "../config.js";
 const $ = id => document.getElementById(id);
 const frame = document.querySelector("iframe");
 const note = message => $("status").textContent = message;
@@ -39,7 +39,8 @@ async function openEditor(){
   const response=await fetch("/",{cache:"no-store"});
   if(!response.ok)throw Error("Não foi possível carregar a página.");
   template=new DOMParser().parseFromString(await response.text(),"text/html");
-  const data=saved.draft || saved.live || {};
+  const stored=saved.draft || saved.live;
+  const data=stored?.layout===layout ? stored : {};
   $("seoTitle").value=data.title ?? template.title;
   $("seoDescription").value=data.description ?? template.querySelector('[name="description"]').content;
   $("seoImage").value=data.image ?? template.querySelector('[property="og:image"]').content;
@@ -133,7 +134,7 @@ bind("mobile",()=>{$("mobile").textContent=frame.classList.toggle("phone")?"Desk
 for(const id of ["seoTitle","seoDescription","seoImage","personName","profession","personEmail","favicon"])$(id).oninput=()=>dirty=true;
 async function save(publish){
   if(publish && !confirm("Publicar a versão exibida no site?"))return;
-  const payload={body:html(),title:$("seoTitle").value,description:$("seoDescription").value,image:$("seoImage").value};
+  const payload={layout,body:html(),title:$("seoTitle").value,description:$("seoDescription").value,image:$("seoImage").value};
   for(const id of ["personName","profession","personEmail","favicon"])payload[id]=$(id).value;
   revision=await rpc("nat_save_page",{payload,previous:revision,publish});dirty=false;note(publish?"Site publicado.":"Rascunho salvo.");
 }

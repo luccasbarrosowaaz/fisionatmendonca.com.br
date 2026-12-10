@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises";
 import sanitize from "sanitize-html";
-import { origin, apiKey } from "../public/config.js";
+import { origin, apiKey, layout } from "../public/config.js";
 
 const template = await readFile(new URL("../templates/home.html", import.meta.url), "utf8");
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-const allowedTags = "a header div img nav span main section p h1 h2 h3 em strong br figure figcaption details summary footer video source ul li".split(" ");
+const allowedTags = "a article header div img nav span main section p h1 h2 h3 em strong br figure figcaption details summary footer video source ul li".split(" ");
 function render(data) {
-  if (!data) return template;
+  if (!data || data.layout !== layout) return template;
   const body = sanitize(data.body || "", {
     allowedTags, allowedAttributes: {"*":["id","class","aria-label","aria-labelledby","aria-hidden","style"],a:["href"],img:["src","alt","width","height","loading","fetchpriority"],details:["open"],video:["src","controls","preload","poster","playsinline"],source:["src","type"]},
     allowedStyles:{"*":{color:[/^#[a-f0-9]{6}$/i,/^rgb\([0-9, ]+\)$/],"background-color":[/^#[a-f0-9]{6}$/i,/^rgb\([0-9, ]+\)$/],"font-size":[/^\d{1,3}px$/],padding:[/^\d{1,3}px$/]}},
@@ -31,7 +31,7 @@ function render(data) {
 }
 export default async function handler(req,res) {
   res.setHeader("Content-Type","text/html; charset=utf-8");
-  res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' https:; media-src 'self' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
+  res.setHeader("Content-Security-Policy","default-src 'self'; img-src 'self' https:; media-src 'self' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'");
   res.setHeader("X-Content-Type-Options","nosniff");
   try {
     const response=await fetch(origin+"/rest/v1/rpc/nat_public_page",{method:"POST",headers:{apikey:apiKey,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(5000)});

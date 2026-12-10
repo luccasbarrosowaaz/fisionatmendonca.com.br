@@ -1,0 +1,1 @@
+document.addEventListener("click",e=>{const m=document.querySelector(".menu-celular[open]");if(m&&(e.target.closest(".menu-celular nav a")||!e.target.closest(".menu-celular")))m.removeAttribute("open")});
