@@ -83,7 +83,8 @@ h3{font-size:1.3rem;line-height:1.25;margin-bottom:.45em}
 .atendimentos{padding-block:clamp(80px,10vw,130px)}
 .cabeca{max-width:640px;margin:0 auto 3.2rem;text-align:center}
 .cabeca p:last-child{color:var(--texto)}
-.cartoes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.cartoes{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.cartao{flex:0 1 calc((100% - 66px)/4)}
 .cartao{background:var(--nevoa);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s}
 .cartao:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(7,53,66,.45)}
 .cartao img{width:100%;aspect-ratio:4/4.3;object-fit:cover;object-position:50% 20%;mix-blend-mode:multiply;transition:transform .6s}
@@ -184,7 +185,7 @@ html:not(.js) .whats-flutuante{transform:none;opacity:1}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
 @media(max-width:1080px){
-  .cartoes{grid-template-columns:repeat(2,1fr)}
+  .cartao{flex-basis:calc((100% - 22px)/2)}
   .menu-desktop{gap:18px}
 }
 @media(max-width:900px){
@@ -209,7 +210,7 @@ html:not(.js) .whats-flutuante{transform:none;opacity:1}
 }
 @media(max-width:560px){
   :root{font-size:16px}
-  .cartoes{grid-template-columns:1fr}
+  .cartao{flex-basis:100%}
   .acoes .botao{flex:1 1 100%}
   .credencial{align-items:flex-start}
   .rodape-grade{flex-direction:column;align-items:flex-start}
@@ -316,12 +317,6 @@ html.js .deco.no-ar{opacity:var(--o,1)}
 .assinatura-waaz a:hover{color:var(--ciano)}
 .frase>.wrap{z-index:auto}
 
-/* serviços do catálogo */
-.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
-.servico{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:26px 24px 28px;position:relative;transition:transform .35s,box-shadow .35s,border-color .3s}
-.servico::before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:var(--bege);margin-bottom:18px}
-.servico:hover{transform:translateY(-4px);border-color:rgba(40,124,143,.4);box-shadow:0 26px 44px -32px rgba(7,53,66,.45)}
-.servico p{font-size:.93rem;color:var(--texto)}
 /* valores */
 .valores{padding-block:clamp(70px,9vw,120px);background:var(--areia);position:relative}
 .precos{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:22px;justify-content:center}
@@ -334,5 +329,4 @@ html.js .deco.no-ar{opacity:var(--o,1)}
 .preco-destaque .preco-tipo{color:var(--bege)}
 .preco-destaque .preco-valor{color:#fff}
 .preco-destaque .preco-nota{color:rgba(255,255,255,.78)}
-@media(max-width:1080px){.servicos{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.servicos,.precos{grid-template-columns:1fr}}
+@media(max-width:560px){.precos{grid-template-columns:1fr}}

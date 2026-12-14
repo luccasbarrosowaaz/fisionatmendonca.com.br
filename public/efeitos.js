@@ -83,7 +83,7 @@
   // Elementos que surgem ao rolar
   const grupos = [
     [".sobre-texto > *", 70], [".fatos li", 90], [".frase-texto, .frase .kicker", 80],
-    [".cabeca > *", 80], [".cartao", 110], [".servico", 90], [".preco", 110], [".consulta-grade > div > :not(.etapas)", 70], [".etapa", 110],
+    [".cabeca > *", 80], [".cartao", 110], [".preco", 110], [".consulta-grade > div > :not(.etapas)", 70], [".etapa", 110],
     [".duvidas-grade > div:first-child > *", 70], [".perguntas details", 70],
     [".contato-info > *", 70], [".formulario", 0]
   ];
