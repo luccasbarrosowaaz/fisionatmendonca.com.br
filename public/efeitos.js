@@ -38,7 +38,7 @@
   });
 
   // Formulário de agendamento: monta a mensagem e abre o WhatsApp
-  const whatsapp = "5511921415762";
+  const whatsapp = "5511967609999";
   const form = document.getElementById("agendamento");
   if (form) {
     const tel = form.elements.telefone;
