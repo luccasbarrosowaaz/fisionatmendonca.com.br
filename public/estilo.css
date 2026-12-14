@@ -315,3 +315,24 @@ html.js .deco.no-ar{opacity:var(--o,1)}
 .assinatura-waaz a{font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink);transition:color .25s}
 .assinatura-waaz a:hover{color:var(--ciano)}
 .frase>.wrap{z-index:auto}
+
+/* serviços do catálogo */
+.servicos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.servico{background:#fff;border:1px solid var(--linha);border-radius:22px;padding:26px 24px 28px;position:relative;transition:transform .35s,box-shadow .35s,border-color .3s}
+.servico::before{content:"";display:block;width:34px;height:3px;border-radius:3px;background:var(--bege);margin-bottom:18px}
+.servico:hover{transform:translateY(-4px);border-color:rgba(40,124,143,.4);box-shadow:0 26px 44px -32px rgba(7,53,66,.45)}
+.servico p{font-size:.93rem;color:var(--texto)}
+/* valores */
+.valores{padding-block:clamp(70px,9vw,120px);background:var(--areia);position:relative}
+.precos{display:grid;grid-template-columns:repeat(2,minmax(0,340px));gap:22px;justify-content:center}
+.preco{background:#fff;border:1px solid var(--linha);border-radius:26px;padding:34px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.preco-tipo{font-size:.78rem;text-transform:uppercase;letter-spacing:.18em;font-weight:650;color:var(--ciano)}
+.preco-valor{font-family:Mumford,Georgia,serif;font-size:3.4rem;line-height:1.1;color:var(--ink)}
+.preco-valor span{font-size:1.2rem;vertical-align:.9em;margin-right:4px}
+.preco-nota{color:var(--texto);font-size:.92rem;margin-bottom:14px}
+.preco-destaque{background:var(--ink);border-color:var(--ink)}
+.preco-destaque .preco-tipo{color:var(--bege)}
+.preco-destaque .preco-valor{color:#fff}
+.preco-destaque .preco-nota{color:rgba(255,255,255,.78)}
+@media(max-width:1080px){.servicos{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.servicos,.precos{grid-template-columns:1fr}}

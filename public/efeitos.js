@@ -69,6 +69,7 @@
         `• WhatsApp: ${f.telefone.value}`,
         f.email.value ? `• E-mail: ${f.email.value.trim()}` : null,
         `• Procuro: ${f.interesse.value}`,
+        f.modalidade ? `• Avaliação: ${f.modalidade.value}` : null,
         `• Melhor período: ${f.periodo.value}`,
         f.mensagem.value.trim() ? `\n*Sobre o meu caso:*\n${f.mensagem.value.trim()}` : null,
         "", "Mensagem enviada pelo site fisionatmendonca.com.br"
@@ -82,7 +83,7 @@
   // Elementos que surgem ao rolar
   const grupos = [
     [".sobre-texto > *", 70], [".fatos li", 90], [".frase-texto, .frase .kicker", 80],
-    [".cabeca > *", 80], [".cartao", 110], [".consulta-grade > div > :not(.etapas)", 70], [".etapa", 110],
+    [".cabeca > *", 80], [".cartao", 110], [".servico", 90], [".preco", 110], [".consulta-grade > div > :not(.etapas)", 70], [".etapa", 110],
     [".duvidas-grade > div:first-child > *", 70], [".perguntas details", 70],
     [".contato-info > *", 70], [".formulario", 0]
   ];
