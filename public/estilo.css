@@ -330,3 +330,49 @@ html.js .deco.no-ar{opacity:var(--o,1)}
 .preco-destaque .preco-valor{color:#fff}
 .preco-destaque .preco-nota{color:rgba(255,255,255,.78)}
 @media(max-width:560px){.precos{grid-template-columns:1fr}}
+
+/* monitores grandes: largura, textos e imagens proporcionais à tela, sem teto fixo */
+@media(min-width:1400px){
+  :root{font-size:max(17px,min(1.0417vw,2.2vh))}
+  .wrap{width:86%}
+  .barra{min-height:max(80px,4rem)}
+  .logo img{width:max(160px,10.25rem)}
+  .topo.rolou .logo img{width:max(142px,9.1rem)}
+  .hero{min-height:calc(100vh - max(80px,4rem))}
+  .hero-texto>*{max-width:35rem}
+  .lead{max-width:29rem}
+  .credencial img{width:1.7rem}
+  .cabeca{max-width:40rem}
+  .sobre-foto{max-width:28vw}
+  .contato-foto{max-width:25rem}
+  .d-hero-ramo{width:7.5vw}
+  .d-hero-flor{width:3.4vw}
+  .precos{grid-template-columns:repeat(2,minmax(0,20rem))}
+  .consulta-foto img{width:100%}
+  .frase-grade{grid-template-columns:19rem 1fr}
+  .frase-grade img{width:100%}
+  .perguntas summary::after{width:1.5em;height:1.5em;line-height:1}
+  .rodape-grade img{width:max(120px,7rem)}
+}
+
+/* notebooks pequenos e tablets deitados: texto do topo não invade a foto */
+@media(min-width:901px) and (max-width:1399px){
+  .hero-texto h1{max-width:8.8em}
+  .hero-texto .lead,.hero-texto .tags{max-width:min(470px,38vw)}
+  .hero-texto .credencial{max-width:min(560px,36vw)}
+}
+/* celular e tablet em pé: enfeites fora do texto */
+@media(max-width:900px){
+  .d-atend-flor{top:22px;right:4%}
+  .d-atend-folha{top:30px;left:-70px}
+  .d-frase-ramo{width:76px;top:10px}
+  .consulta-foto{justify-self:center}
+}
+
+/* ícone do Instagram: aparece só com o perfil preenchido no editor */
+.insta{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:color .2s}
+.insta[hidden]{display:none}
+.insta::before{content:"";width:1.6em;height:1.6em;background:currentColor;-webkit-mask:url(/img/instagram.svg) center/contain no-repeat;mask:url(/img/instagram.svg) center/contain no-repeat}
+.insta:hover{color:var(--ciano)}
+.menu-celular nav a.insta{align-self:flex-start;font-size:1.2rem;border:0;margin-top:14px}
+.menu-celular nav a.insta[hidden]{display:none}

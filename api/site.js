@@ -1,10 +1,15 @@
 import { readFile } from "node:fs/promises";
 import sanitize from "sanitize-html";
-import { origin, apiKey, layout } from "../public/config.js";
+import { origin, apiKey, layout, instagramUrl } from "../public/config.js";
 
 const template = await readFile(new URL("../templates/home.html", import.meta.url), "utf8");
 const escape = value => String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const allowedTags = "a article form label input select option textarea button fieldset legend header div img nav span main section p h1 h2 h3 em strong br figure figcaption details summary footer video source ul li".split(" ");
+// O ícone do Instagram só aparece quando o perfil está preenchido no editor.
+function instagram(page, value) {
+  const url = instagramUrl(value);
+  return page.replace(/<a\b[^>]*\bclass="insta"[^>]*>/g, () => `<a class="insta" aria-label="Instagram da Natalia Mendonça" ${url ? `href="${url}" target="_blank" rel="noopener"` : 'href="#instagram" hidden'}>`);
+}
 function render(data) {
   if (!data || data.layout !== layout) return template;
   const body = sanitize(data.body || "", {
@@ -25,9 +30,10 @@ function render(data) {
     if(data.title)website.name=data.title;
     if(data.image)person.image=data.image;
     if(data.description)person.description=data.description;
+    if(instagramUrl(data.instagram))person.sameAs=[instagramUrl(data.instagram)];
     return open+JSON.stringify(schema).replace(/</g,"\\u003c")+close;
   });
-  return page;
+  return instagram(page, data.instagram);
 }
 export default async function handler(req,res) {
   res.setHeader("Content-Type","text/html; charset=utf-8");

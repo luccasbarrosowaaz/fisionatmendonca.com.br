@@ -1,4 +1,4 @@
-import {origin, apiKey, layout} from "../config.js";
+import {origin, apiKey, layout, instagramUrl} from "../config.js";
 const $ = id => document.getElementById(id);
 const frame = document.querySelector("iframe");
 const note = message => $("status").textContent = message;
@@ -47,13 +47,19 @@ async function openEditor(){
   const person=JSON.parse(template.querySelector('script[type="application/ld+json"]').textContent)["@graph"].find(item=>item["@type"]==="Person");
   $("personName").value=data.personName??person.name;$("profession").value=data.profession??person.jobTitle;
   $("personEmail").value=data.personEmail??person.email;$("favicon").value=data.favicon??template.querySelector('[rel="icon"]').getAttribute("href");
+  $("instagram").value=data.instagram??"";
   $("login").hidden=true;$("editor").hidden=false;
   frame.onload=wire;
   frame.srcdoc='<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src '+ "'none'; img-src 'self' https:; media-src 'self' https:; font-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'"+'"><link rel="stylesheet" href="/estilo.css"><style>[data-selected]{outline:2px dashed #287c8f;outline-offset:3px}body :is(p,h1,h2,a,img,video,summary):hover{cursor:pointer}</style><body>'+(data.body ?? template.body.innerHTML)+'</body>';
   note("Clique na página para editar.");
 }
+function previewInstagram(){
+  const url=instagramUrl($("instagram").value);
+  frame.contentDocument?.querySelectorAll(".insta").forEach(a=>{a.hidden=!url;a.setAttribute("href",url||"#instagram")});
+}
 function wire(){
   const doc=frame.contentDocument;
+  previewInstagram();
   doc.addEventListener("click",e=>{
     e.preventDefault();
     const el=e.target.closest("img,video,a,h1,h2,h3,p,figcaption,summary,span,li,em,strong,header,footer,section");
@@ -129,13 +135,15 @@ for(const [id,dir] of [["up",-1],["down",1]])bind(id,()=>{
   const neighbor=dir<0?section.previousElementSibling:section.nextElementSibling;
   if(neighbor){remember();dir<0?neighbor.before(section):neighbor.after(section)}
 });
-bind("undo",()=>{if(history.length){frame.contentDocument.body.innerHTML=history.pop();selected=null;$("fields").replaceChildren();dirty=true}});
+bind("undo",()=>{if(history.length){frame.contentDocument.body.innerHTML=history.pop();selected=null;$("fields").replaceChildren();dirty=true;previewInstagram()}});
 bind("mobile",()=>{$("mobile").textContent=frame.classList.toggle("phone")?"Desktop":"Celular"});
 for(const id of ["seoTitle","seoDescription","seoImage","personName","profession","personEmail","favicon"])$(id).oninput=()=>dirty=true;
+$("instagram").oninput=()=>{dirty=true;previewInstagram()};
 async function save(publish){
+  if($("instagram").value.trim() && !instagramUrl($("instagram").value))throw Error("Instagram inválido. Use @usuario ou o link do perfil.");
   if(publish && !confirm("Publicar a versão exibida no site?"))return;
   const payload={layout,body:html(),title:$("seoTitle").value,description:$("seoDescription").value,image:$("seoImage").value};
-  for(const id of ["personName","profession","personEmail","favicon"])payload[id]=$(id).value;
+  for(const id of ["personName","profession","personEmail","favicon","instagram"])payload[id]=$(id).value;
   revision=await rpc("nat_save_page",{payload,previous:revision,publish});dirty=false;note(publish?"Site publicado.":"Rascunho salvo.");
 }
 bind("save",()=>save(false));bind("publish",()=>save(true));
