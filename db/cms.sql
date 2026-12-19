@@ -1,5 +1,5 @@
 create table nat.editor (email text primary key);
-insert into nat.editor values ('luccas@waaz.com.br'), ('fisionatmendonca@gmail.com');
+insert into nat.editor values ('luccas@waaz.com.br'), ('felipe.barbosa@waaz.com.br'), ('fisionatmendonca@gmail.com');
 create table nat.page (
   singleton boolean primary key default true check (singleton),
   draft jsonb, live jsonb, revision integer not null default 0

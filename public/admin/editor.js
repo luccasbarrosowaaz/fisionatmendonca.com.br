@@ -28,7 +28,7 @@ auth.onsubmit=async e=>{
 bind("first",async()=>{
   if(!auth.reportValidity())return;
   const data=Object.fromEntries(new FormData(auth));
-  if(!["luccas@waaz.com.br","fisionatmendonca@gmail.com"].includes(data.email.trim().toLowerCase()))throw Error("Use o e-mail autorizado para este site.");
+  if(!["luccas@waaz.com.br","felipe.barbosa@waaz.com.br","fisionatmendonca@gmail.com"].includes(data.email.trim().toLowerCase()))throw Error("Use o e-mail autorizado para este site.");
   const created=await api("/auth/v1/signup",data);
   if(created.access_token){session=created;await openEditor()}else note("Verifique seu e-mail para confirmar o cadastro. Depois, volte a este painel para entrar.");
 });
