@@ -75,6 +75,9 @@
         "", "Mensagem enviada pelo site fisionatmendonca.com.br"
       ].filter(l => l !== null);
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(linhas.join("\n"))}`, "_blank", "noopener");
+      // Cópia por e-mail para a Nat. Se falhar, o WhatsApp segue normalmente.
+      const dados = Object.fromEntries(["nome", "telefone", "email", "interesse", "modalidade", "periodo", "mensagem", "site"].map(c => [c, f[c]?.value ?? ""]));
+      fetch("/api/contato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados), keepalive: true }).catch(() => {});
       form.classList.add("enviado");
       form.querySelector(".botao-envio").lastChild.textContent = "Mensagem pronta no WhatsApp";
     });
