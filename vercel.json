@@ -3,6 +3,12 @@
   "functions": {
     "api/site.js": {
       "includeFiles": "templates/home.html"
+    },
+    "api/mail.js": {
+      "maxDuration": 60
+    },
+    "api/email-recebido.js": {
+      "maxDuration": 60
     }
   },
   "rewrites": [
@@ -13,6 +19,18 @@
     {
       "source": "/admin",
       "destination": "/admin/index.html"
+    },
+    {
+      "source": "/email",
+      "destination": "/email/index.html"
+    },
+    {
+      "source": "/email/entrar",
+      "destination": "/email/index.html"
+    },
+    {
+      "source": "/api/mail/:rota*",
+      "destination": "/api/mail?rota=:rota*"
     }
   ],
   "headers": [
@@ -24,7 +42,42 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/email(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cxgotngskrcnxbhyhqah.supabase.co; font-src 'self'; connect-src 'self' https://cxgotngskrcnxbhyhqah.supabase.co; frame-src 'self' https://cxgotngskrcnxbhyhqah.supabase.co; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/email/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/email"
+        }
+      ]
     }
   ],
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "buildCommand": "npm run build"
 }

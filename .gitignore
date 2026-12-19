@@ -1,0 +1,5 @@
+node_modules/
+public/email/app.js
+public/email/app.css
+public/email/index.html
+.vercel/

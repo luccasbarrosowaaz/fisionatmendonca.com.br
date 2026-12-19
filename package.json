@@ -1,1 +1,18 @@
-{"private":true,"type":"module","dependencies":{"postal-mime":"2.7.6","resend":"6.50.0","sanitize-html":"2.17.0"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node webmail/montar.mjs"
+  },
+  "dependencies": {
+    "postal-mime": "2.7.6",
+    "resend": "6.50.0",
+    "sanitize-html": "2.17.0",
+    "web-push": "3.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,7 +1,8 @@
 import { Resend } from "resend";
 import PostalMime from "postal-mime";
+import { importar, daqui, chaveWebhook } from "../lib/webmail.js";
 
-// Recebe o aviso do Resend (evento email.received) e encaminha a mensagem para o Gmail.
+// Recebe o aviso do Resend (evento email.received), guarda no webmail (/email) e encaminha para o Gmail.
 // Variáveis na Vercel:
 //   RESEND_API_KEY        chave com acesso total (ler os recebidos exige isso)
 //   RESEND_WEBHOOK_SECRET segredo do webhook, começa com whsec_
@@ -37,6 +38,10 @@ export async function POST(request) {
     const id = evento.data.email_id;
     const { data: recebido, error } = await resend.emails.receiving.get(id);
     if (error) throw Error(error.message);
+    // A conta do Resend pode ter outros domínios: ignora o que não foi enviado a este.
+    if (!daqui(evento.data) && !daqui(recebido)) return texto("Outro domínio", 200);
+    // O webmail não pode travar o Gmail: se falhar aqui, a mensagem entra na próxima sincronização.
+    await importar(id, { chave: chaveWebhook() }).catch(erro => console.error("Webmail:", erro.message));
     if (!recebido.raw?.download_url) throw Error("Conteúdo original indisponível");
     const original = await fetch(recebido.raw.download_url, { signal: AbortSignal.timeout(20000) });
     if (!original.ok) throw Error("Falha ao baixar o original: " + original.status);
